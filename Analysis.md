@@ -23,3 +23,52 @@ The above returns the following output:
 
 ### UMAP vector analysis
 
+The following command provides two different outputs. 
+
+        python3 analyze.py umap --lang=en
+
+The first output shows the distribution of documents across clusters in a single, randomly chosen, Wiki dump file. Here is a truncated example for the English Wikipedia:
+
+```
+## Showing distribution of articles across clusters (UMAP representations) ##
+
+ 391 ['anarchism', 'ayn rand', 'anarcho-capitalism', 'austrian school', 'adam smith', 'conservatism', 'classical liberalism' ...]
+ 190 ['ascii', 'analog signal', 'amplitude modulation', 'audio signal processing', 'analog television', 'amplifier figures of merit'...] 
+ 299 ['animation', 'american shot', 'auguste and louis lumière', 'cutaway (filmmaking)', 'crane shot', 'computer animation' ...]
+ 250 ['andre agassi', 'anna kournikova', 'björn borg', 'lleyton hewitt', 'martina hingis', 'pat rafter', 'tennis', 'tennis court'...]
+ 440 ['austroasiatic languages', 'country', 'khmer language', 'homeland', 'hausa language', 'irredentism', 'korean language' ...]
+ 215 ['andorra', 'austrian german', 'park güell', 'alemanni', 'alicante', 'adam of bremen', 'aeclanum', 'abdera, thrace' ...]
+ 283 ['arithmetic mean', 'analysis of variance', 'algorithms for calculating variance', 'arithmetic–geometric mean' ...]
+ ... 
+```
+
+The second output shows some nearest neighbours for a document query:
+
+```
+## Showing articles similar to some query (UMAP representations) ##
+0 anarchism
+['libertarian socialism', 'francis bacon', 'justice', 'john stuart mill', 'friedrich nietzsche', 
+'max weber', 'individualism', 'individualist anarchism', 'political philosophy', 'anarchism']
+
+1 autism
+['cerebral arteriovenous malformation', 'disease', 'bipolar disorder', 'major depressive disorder', 
+'paroxysmal attack', 'paralysis', 'mania', 'autism', 'arteriovenous malformation', 'epilepsy']
+
+2 albedo
+['christian doppler', 'open cluster', 'kennelly–heaviside layer', 'infrared', 'color temperature', 
+'ionosphere', 'ozone layer', 'albedo', 'luminance', 'interstellar cloud']
+
+3 a
+['mater lectionis', 'alpha', 'iota', 'f', 'a', 'eta', 'd', 'o', 'gamma', 'g']
+
+4 alabama
+['louisiana purchase', 'kansas', 'kentucky', 'arkansas', 'connecticut', 'missouri', 'confederate states of america', 
+'kansas–nebraska act', 'alabama', 'nashville, tennessee']
+
+5 achilles
+['ares', 'hector', 'jason', 'laocoön', 'cassandra', 'hercules', 'hero', 'actaeon', 'andromeda (mythology)', 'achilles']
+
+```
+
+### Fruit Fly analysis
+
