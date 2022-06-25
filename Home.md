@@ -4,13 +4,16 @@ This repository contains user-friendly code to train one's own document embeddin
 
 The entire code runs in one single command, but for those who want to know what happens in the background, here is a little summary.
 
-* **Training a sentencepiece model:** Before doing anything, we need to train a tokeniser to deal with the particular language of interest. We use sentencepiece, a widely-recognized model, which splits raw text into so-called 'wordpieces', given a (learned) vocabulary of *k* tokens. Sentencepiece training is done in the *spm* directory. The result of this process is a sentencepiece model and vocabulary, to be found in the *spm* folder, under the language of interest. You can inspect the created vocabulary file to make sure everything is okay.
+### Training a sentencepiece model
+Before doing anything, we need to train a tokeniser to deal with the particular language of interest. We use sentencepiece, a widely-recognized model, which splits raw text into so-called 'wordpieces', given a (learned) vocabulary of *k* tokens. Sentencepiece training is done in the *spm* directory. The result of this process is a sentencepiece model and vocabulary, to be found in the *spm* folder, under the language of interest. You can inspect the created vocabulary file to make sure everything is okay.
 
-* **Downloading and pre-processing Wikipedia:** Running code from the *datasets* directory, the system downloads and pre-processes an entire Wikipedia dump, using our trained sentencepiece model. You end up with *.sp* files in the *./datasets/data/<your-language>/* directory, containing the original dump split into documents, cleaned of wiki markup, and tokenized.
+### Downloading and pre-processing Wikipedia
+Running code from the *datasets* directory, the system downloads and pre-processes an entire Wikipedia dump, using our trained sentencepiece model. You end up with *.sp* files in the *./datasets/data/<your-language>/* directory, containing the original dump split into documents, cleaned of wiki markup, and tokenized.
 
-* **Prepare a Wikipedia training set for further training:** The system extracts 50,000 Wiki articles that will be used for tuning the dimensionality reduction, clustering and fruit fly models. For Wikipedia snapshots with more than one dump file, 30k articles are taken from the first dump file (which usually covers a wide range of fundamental topics), and 20k are randomly selected from the rest of the snapshot.
+### Prepare a Wikipedia training set for further training 
+The system extracts 50,000 Wiki articles that will be used for tuning the dimensionality reduction, clustering and fruit fly models. For Wikipedia snapshots with more than one dump file, 30k articles are taken from the first dump file (which usually covers a wide range of fundamental topics), and 20k are randomly selected from the rest of the snapshot.
 
-* **Applying dimensionality reduction and fruit fly to the Wiki corpus:**
+### Applying dimensionality reduction and fruit fly to the Wiki corpus
 
 We use UMAP for dimensionality reduction and Birch for clustering. Both models are trained on the Wiki training set. We then dimensionality-reduce and cluster the Wikipedia data, file by file, using the models we have trained. In the process, we also get an interpretable representation of the UMAP clusters, generating characteristic keywords to describe each cluster. The next and final step is to put the UMAP representations through the Fruit Fly algorithm to produce binary vectors. 
 
