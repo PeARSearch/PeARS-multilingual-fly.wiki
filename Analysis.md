@@ -72,3 +72,17 @@ The second output shows some nearest neighbours for a document query:
 
 ### Fruit Fly analysis
 
+Finally, it is possible to inspect nearest neighbours of documents using their binary hashes. In this case, similarity is computed using hamming distance, making the computation particularly efficient. Again, we show examples of neighbours computed over the English Wikipedia, with hashes of 256 bits:
+
+```
+0 anarchism
+[('nationalism', 0.9765625), ('political philosophy', 0.9765625), ('david hume', 0.9765625), ('gustave de molinari', 0.9765625), ('francis bacon', 0.9765625), ('critical philosophy', 0.9765625), ('logical positivism', 0.9765625), ('immanuel kant', 0.9765625), ('argument from morality', 0.9765625), ('max weber', 0.9765625), ('conservatism', 0.9765625), ('applied ethics', 0.9765625), ('ayn rand', 0.9765625), ('declaration of the rights of man and of the citizen', 0.984375), ('egalitarianism', 0.984375), ('individualist anarchism', 0.984375), ('anarcho-capitalism', 0.984375), ('individualism', 0.984375), ('justice', 0.984375), ('anarchism', 1.0)]
+1 autism
+[('disease', 0.96875), ('lafora disease', 0.96875), ('carbamazepine', 0.96875), ('fugue state', 0.96875), ('dyslexia', 0.96875), ('genetic disorder', 0.96875), ('cerebral arteriovenous malformation', 0.9765625), ('duesberg hypothesis', 0.96875), ('homeopathy', 0.96875), ('cognitive behavioral therapy', 0.9765625), ('hypnosis', 0.96875), ('bipolar disorder', 0.96875), ('major depressive disorder', 0.9765625), ('epilepsy', 0.9765625), ('autism', 1.0), ('catatonia', 0.9765625), ('migraine', 0.9765625), ('down syndrome', 0.984375), ('mania', 0.9765625), ('dementia praecox', 0.9765625)]
+2 albedo
+[('cosmic microwave background', 0.9765625), ('parallax', 0.9765625), ('interstellar cloud', 0.9765625), ('microphotonics', 0.984375), ('wave interference', 0.984375), ('big bang', 0.9765625), ('diffraction', 0.9765625), ('orbital resonance', 0.9765625), ('gravitational redshift', 0.9765625), ("olbers' paradox", 0.9765625), ('mirror', 0.984375), ('abbe number', 0.9765625), ('m81 group', 0.9765625), ('ionosphere', 0.9765625), ('kennelly-heaviside layer', 0.984375), ('infrared', 0.984375), ('albedo', 1.0), ('ozone layer', 0.984375), ('fluorescence', 0.9765625), ('dipole', 0.984375)]
+3 a
+[('latin phonology and orthography', 0.9765625), ('g', 0.9765625), ('d', 0.9765625), ('international phonetic alphabet', 0.9765625), ('delta (letter)', 0.9765625), ('epsilon', 0.9765625), ('m', 0.984375), ('n', 0.9765625), ('daoism-taoism romanization issue', 0.9765625), ('digamma', 0.9765625), ('consonant', 0.984375), ('iota', 0.984375), ('mater lectionis', 1.0), ('eta', 1.0), ('gamma', 0.9921875), ('alpha', 0.984375), ('o', 0.9921875), ('abjad', 0.984375), ('a', 1.0), ('f', 0.9921875)]
+4 alabama
+[('columbus, ohio', 0.96875), ('counties of ireland', 0.9765625), ('missouri', 0.9765625), ('andrew jackson', 0.9765625), ('louisiana purchase', 0.9765625), ('lincoln, nebraska', 0.984375), ('history of jamaica', 0.9765625), ('list of governors of michigan', 0.9765625), ('black death', 0.9765625), ('arkansas', 0.9765625), ('mobile, alabama', 0.984375), ('great famine (ireland)', 0.9765625), ('new hampshire', 0.9765625), ('history of the democratic republic of the congo', 0.9765625), ('fort wayne, indiana', 0.9765625), ('articles of confederation', 0.9765625), ('kansas', 0.984375), ('alabama', 1.0), ('maine', 0.9765625), ('kansas-nebraska act', 0.984375)]
+```
