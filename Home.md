@@ -23,6 +23,6 @@ The Birch model is applied to the dimensionality-reduced vectors from the best U
 
 Finally, the Fruit Fly Algorithm is optimized on a precision-at-k measure, using the Birch labels. For each hashed document, its 20 neighbours are computed using the hamming distance. Precision-at-k is computed over the 20 neighbours: each neighbour with a Birch label equal to the target's label increases the score by one. As for the UMAP model, the final score is the mean of all training documents' scores.
 
-## Applying the pipeline to unseen data
+### Applying the pipeline to unseen data
 
 Once all models are trained, we launch the pipeline to process the entire Wikipedia dump, thus testing the system on unseen documents. The result is a set of documents in (locality-sensitive) binary format. For the English Wikipedia, this comes to around 1.4 million hashes.
