@@ -32,41 +32,46 @@ The first output shows the distribution of documents across clusters in a single
 ```
 ## Showing distribution of articles across clusters (UMAP representations) ##
 
- 391 ['anarchism', 'ayn rand', 'anarcho-capitalism', 'austrian school', 'adam smith', 'conservatism', 'classical liberalism' ...]
- 190 ['ascii', 'analog signal', 'amplitude modulation', 'audio signal processing', 'analog television', 'amplifier figures of merit'...] 
- 299 ['animation', 'american shot', 'auguste and louis lumière', 'cutaway (filmmaking)', 'crane shot', 'computer animation' ...]
- 250 ['andre agassi', 'anna kournikova', 'björn borg', 'lleyton hewitt', 'martina hingis', 'pat rafter', 'tennis', 'tennis court'...]
- 440 ['austroasiatic languages', 'country', 'khmer language', 'homeland', 'hausa language', 'irredentism', 'korean language' ...]
- 215 ['andorra', 'austrian german', 'park güell', 'alemanni', 'alicante', 'adam of bremen', 'aeclanum', 'abdera, thrace' ...]
- 283 ['arithmetic mean', 'analysis of variance', 'algorithms for calculating variance', 'arithmetic–geometric mean' ...]
+288 ['anarchism', 'ayn rand', 'albert camus', 'anarcho-capitalism', 'adam smith', 'carl menger', 'conservatism', 'classical liberalism'...]
+46 ['albedo', 'international atomic time', 'astronomer', 'amateur astronomy', 'astronomical unit', 'algol', 'absolute magnitude'...]
+65 ['a', 'abjad', 'abugida', 'alpha', 'aramaic alphabet', 'anagram', 'arabic numerals', 'africa alphabet', 'arabic alphabet', 'braille'...]
+238 ['achilles', 'apollo', 'athena', 'actaeon', 'aeneas', 'ajax the lesser', 'ajax the great', 'alcmene', 'amazons', 'anaxarchus'...]
+260 ['altruism', 'applied ethics', 'an enquiry concerning human understanding', 'argument from morality', 'antinomy', 'being', 'beauty'...]
+216 ['animation', 'asteroids (video game)', 'american shot', 'ansible', 'cutaway (filmmaking)', 'crane shot', 'computer animation' ...]
+102 ['alkane', 'acid', 'arsenic', 'aromatic compound', 'ammonia', 'amide', 'acetylene', 'chemistry of ascorbic acid', 'actinide'...]
  ... 
 ```
 
-The second output shows some nearest neighbours for a document query:
+The second output shows the 10 nearest neighbours for a document query, taken out of a small subset of 10,000 Wikipedia documents (in unsorted order):
 
 ```
 ## Showing articles similar to some query (UMAP representations) ##
 0 anarchism
-['libertarian socialism', 'francis bacon', 'justice', 'john stuart mill', 'friedrich nietzsche', 
-'max weber', 'individualism', 'individualist anarchism', 'political philosophy', 'anarchism']
+['left-wing politics', 'chauvinism', 'justice', 'karl popper', 'john stuart mill', 'francis bacon', 'political philosophy', 
+'individualism', 'individualist anarchism', 'anarchism']
 
 1 autism
-['cerebral arteriovenous malformation', 'disease', 'bipolar disorder', 'major depressive disorder', 
-'paroxysmal attack', 'paralysis', 'mania', 'autism', 'arteriovenous malformation', 'epilepsy']
+['goitre', 'paroxysmal attack', 'down syndrome', 'creutzfeldt-jakob disease', 'disease', 'arteriovenous malformation', 
+'haemophilia', 'autism', 'epilepsy', 'mania']
 
 2 albedo
-['christian doppler', 'open cluster', 'kennelly–heaviside layer', 'infrared', 'color temperature', 
-'ionosphere', 'ozone layer', 'albedo', 'luminance', 'interstellar cloud']
+['color temperature', 'interstellar cloud', 'infrared', 'light', 'gravitational redshift', 'gegenschein', 'kennelly-heaviside layer', 
+'ionosphere', 'albedo', 'ozone layer']
 
 3 a
-['mater lectionis', 'alpha', 'iota', 'f', 'a', 'eta', 'd', 'o', 'gamma', 'g']
+['latin phonology and orthography', 'd', 'alpha', 'gamma', 'o', 'a', 'eta', 'g', 'f', 'iota']
 
 4 alabama
-['louisiana purchase', 'kansas', 'kentucky', 'arkansas', 'connecticut', 'missouri', 'confederate states of america', 
-'kansas–nebraska act', 'alabama', 'nashville, tennessee']
+['kansas', 'louisiana purchase', 'mobile, alabama', 'nashville, tennessee', 'kansas-nebraska act', 'connecticut', 
+'confederate states of america', 'kentucky', 'alabama', 'arkansas']
 
 5 achilles
-['ares', 'hector', 'jason', 'laocoön', 'cassandra', 'hercules', 'hero', 'actaeon', 'andromeda (mythology)', 'achilles']
+['andromeda (mythology)', 'alcmene', 'cassandra', 'aeacus', 'eurystheus', 'achilles', 'hector', 'ajax the lesser', 
+'laocoön', 'eris (mythology)']
+
+6 abraham lincoln
+['james g. blaine', 'george washington', 'hannibal hamlin', 'jefferson davis', 'andrew johnson', 'james monroe', 
+'american civil war', 'abraham lincoln', 'andrew jackson', 'confederate states of america']
 
 ```
 
