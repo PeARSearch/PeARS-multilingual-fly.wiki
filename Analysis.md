@@ -1,23 +1,26 @@
-Once the Multilingual PeARS pipeline has run, it is possible to inspect its output with the script *analyze.py*. We show below various aspect of the analysis, together with example outputs from the system run on the English Wikipedia.
+Once the Multilingual PeARS pipeline has run, it is possible to inspect its output with the script *analyze.py*. We show below various aspect of the analysis, together with example outputs from the system run on the Simple English Wikipedia.
 
 ### Cluster analysis
 
 The following command will get a list of the clusters retrieved by the Birch algorithm, applied on top of UMAP. Each cluster is associated with a list of keywords which characterize the encoded topic.
 
-    python3 analyze.py clusters --lang=en
+    python3 analyze.py clusters --lang=simple
 
 The above returns the following output:
 
 ```
 ## Showing cluster labels retrieved by Birch over hacked UMAP representations (training set) ##
-479  clusters found:
-391 arch ism ▁liberal ▁marx arian ▁enlightenment ▁individual ▁revolution ▁social ists
-192 ▁symptoms ▁nerve itis ▁nervous ▁syndrome ▁muscle ▁hormone ▁occur ▁disease neur
-71 ▁cluster tude ▁solar ▁radiation ax ▁earth ▁astronomical ▁universe ▁galaxy ▁gal
-291 ▁alpha ▁letter ▁script ▁greek ▁syl ▁letters ▁languages ▁sound ▁represent ▁words
-147 ▁myth ▁greek ▁god ology des ym us ▁hero ▁tro jan
-404 ▁presidential ▁republican ▁electoral ▁election ▁roosevelt ▁vote ▁nominee ▁democratic ▁incumbent ▁candidate
-55 ▁bc ▁greek ▁alexandria ▁athens ▁apollo ▁earth ▁ancient rist arch ▁myth
+300  clusters found:
+166 ▁leap ▁calendar ▁friday ▁month ▁week ▁gregorian ▁day ▁tuesday ▁year ▁wednesday
+187 ▁paintings ▁exhibition ▁art ▁museum ▁painting ▁gallery ▁portrait ▁painter ▁abstract ▁painted
+87 eolithic ▁cave ▁stones ▁stonehenge ▁linear ▁rh ▁papyrus ▁paint ▁stone ▁archaeolog
+28 ▁ozone ethyl ▁fiber ▁furnace ▁bio ▁fuel ▁poly ▁cellulose ▁carbon still
+167 ▁leon ▁basque ▁catalan ese ▁juan ▁josé ▁madrid ▁barcelona ▁catalonia mont
+98 ▁editor ▁news ▁newspaper ▁magazine ▁journal ▁gill ▁chronic ▁phil ▁journalist ▁newspapers
+169 ▁chart billboard ▁debut ▁song ▁album ▁singles ▁released ▁gag ▁rapper ▁charts
+75 ▁dam ▁indonesian ▁emirate ▁nile ▁aztec ▁indonesia ▁dhabi ▁nahuatl ▁java ▁tenochtitlan
+3 ▁geometry euclidean ▁polygon ▁triangle angular ▁numeral ▁numbers ▁parallel ▁plane ▁binary
+296 ▁theorem ▁formula ▁integer ▁function ▁numbers ▁derivative ▁algebra ▁variable ▁equation ▁linear
 ...
 ```
 
@@ -32,13 +35,14 @@ The first output shows the distribution of documents across clusters in a single
 ```
 ## Showing distribution of articles across clusters (UMAP representations) ##
 
-288 ['anarchism', 'ayn rand', 'albert camus', 'anarcho-capitalism', 'adam smith', 'carl menger', 'conservatism', 'classical liberalism'...]
-46 ['albedo', 'international atomic time', 'astronomer', 'amateur astronomy', 'astronomical unit', 'algol', 'absolute magnitude'...]
-65 ['a', 'abjad', 'abugida', 'alpha', 'aramaic alphabet', 'anagram', 'arabic numerals', 'africa alphabet', 'arabic alphabet', 'braille'...]
-238 ['achilles', 'apollo', 'athena', 'actaeon', 'aeneas', 'ajax the lesser', 'ajax the great', 'alcmene', 'amazons', 'anaxarchus'...]
-260 ['altruism', 'applied ethics', 'an enquiry concerning human understanding', 'argument from morality', 'antinomy', 'being', 'beauty'...]
-216 ['animation', 'asteroids (video game)', 'american shot', 'ansible', 'cutaway (filmmaking)', 'crane shot', 'computer animation' ...]
-102 ['alkane', 'acid', 'arsenic', 'aromatic compound', 'ammonia', 'amide', 'acetylene', 'chemistry of ascorbic acid', 'actinide'...]
+166 ['april', 'august', 'december', 'february', 'january', 'june', 'july', 'leap year', 'march', 'may', 'november', 'october'...]
+187 ['art', 'frida kahlo', 'vincent van gogh', 'jackson pollock', 'artist', 'joseph beuys', 'john constable', 'british museum', ...]
+87 ['a', 'archaeology', 'geography', 'writing', 'stone age', 'stonehenge', 'iron age', 'prehistory', 'paint', 'ancient history', ...]
+28 ['air', 'glass', 'oil', 'plastic', 'soap', 'water', 'argon', 'fuel', 'coal', 'petroleum', 'natural gas', 'metallurgy', 'greenhouse effect, ...]
+167 ['autonomous communities of spain', 'madrid', 'o canada', 'basque country (greater region)', 'barcelona', 'bogotá', ...]
+98 ['alan turing', 'alexander graham bell', 'michael moore', 'the salvation army', 'spelling bee', 'dan brown', 'oprah winfrey', ...]
+169 ['alanis morissette', 'bob marley', 'abba', 'michael jackson', 'christina aguilera', '50 cent', 'westlife', 'justin timberlake', ...]
+3 ['arithmetic', 'circle', 'cube', 'dimension', 'geometry', 'graph theory', 'mathematics', 'movement', 'number', 'now', 'pi', 'zero', ...]
  ... 
 ```
 
@@ -46,32 +50,32 @@ The second output shows the 10 nearest neighbours for a document query, taken ou
 
 ```
 ## Showing articles similar to some query (UMAP representations) ##
-0 anarchism
-['left-wing politics', 'chauvinism', 'justice', 'karl popper', 'john stuart mill', 'francis bacon', 'political philosophy', 
-'individualism', 'individualist anarchism', 'anarchism']
+1 august
+['june', 'leap year', 'gregorian calendar', 'march', 'may', 'julian calendar', 'september', 'common year', 'january']
 
-1 autism
-['goitre', 'paroxysmal attack', 'down syndrome', 'creutzfeldt-jakob disease', 'disease', 'arteriovenous malformation', 
-'haemophilia', 'autism', 'epilepsy', 'mania']
-
-2 albedo
-['color temperature', 'interstellar cloud', 'infrared', 'light', 'gravitational redshift', 'gegenschein', 'kennelly-heaviside layer', 
-'ionosphere', 'albedo', 'ozone layer']
+2 art
+['hans sebald beham', 'surrealism', 'artist', 'poster', 'tempera', 'graffiti', 'johannes gutenberg', 'expressionism', 'joseph beuys']
 
 3 a
-['latin phonology and orthography', 'd', 'alpha', 'gamma', 'o', 'a', 'eta', 'g', 'f', 'iota']
+['writing', 'omega', 'nato phonetic alphabet', 'letter', 'alphabetical order', 'orthography', 'romanization', 'z', 'ß']
 
-4 alabama
-['kansas', 'louisiana purchase', 'mobile, alabama', 'nashville, tennessee', 'kansas-nebraska act', 'connecticut', 
-'confederate states of america', 'kentucky', 'alabama', 'arkansas']
+4 air
+['biodiesel', 'water', 'water (molecule)', 'liquid', 'fuel cell', 'states of matter', 'heat conduction', 'greenhouse gas', 'carbon dioxide']
 
-5 achilles
-['andromeda (mythology)', 'alcmene', 'cassandra', 'aeacus', 'eurystheus', 'achilles', 'hector', 'ajax the lesser', 
-'laocoön', 'eris (mythology)']
+5 autonomous communities of spain
+['seville', 'lesotho', 'san marino', 'galician language', 'cotonou', 'galicia (spain)', 'aragonese language', 'basque country (greater region)', 'basque language']
 
-6 abraham lincoln
-['james g. blaine', 'george washington', 'hannibal hamlin', 'jefferson davis', 'andrew johnson', 'james monroe', 
-'american civil war', 'abraham lincoln', 'andrew jackson', 'confederate states of america']
+6 alan turing
+['kaspar hauser', 'zimmermann telegram', 'remembrance day', 'knight bachelor', 'guild', 'charles dickens', 'alexander graham bell', 'horatio nelson', 'samuel pepys']
+
+7 alanis morissette
+['nine inch nails', 'garth brooks', 'gwen stefani', 'whitney houston', 'n-dubz', 'christina aguilera', 'olivia newton-john', 'justin timberlake', 'bob marley']
+
+8 farming
+['venus figurines', 'plantation', 'neolithic revolution', 'nile', 'nomadic people', 'steppe', 'crop', 'history of asia', 'brick']
+
+9 arithmetic
+['matrix (mathematics)', 'divisor', 'exponential function', 'boolean algebra', 'remainder', 'factorization', 'division (mathematics)', 'order of operations', 'mental calculation']
 
 ```
 
@@ -80,14 +84,26 @@ The second output shows the 10 nearest neighbours for a document query, taken ou
 Finally, it is possible to inspect nearest neighbours of documents using their binary hashes. In this case, similarity is computed using hamming distance, making the computation particularly efficient. Again, we show examples of neighbours computed over the English Wikipedia, with hashes of 256 bits:
 
 ```
-0 anarchism
-[('nationalism', 0.9765625), ('political philosophy', 0.9765625), ('david hume', 0.9765625), ('gustave de molinari', 0.9765625), ('francis bacon', 0.9765625), ('critical philosophy', 0.9765625), ('logical positivism', 0.9765625), ('immanuel kant', 0.9765625), ('argument from morality', 0.9765625), ('max weber', 0.9765625), ('conservatism', 0.9765625), ('applied ethics', 0.9765625), ('ayn rand', 0.9765625), ('declaration of the rights of man and of the citizen', 0.984375), ('egalitarianism', 0.984375), ('individualist anarchism', 0.984375), ('anarcho-capitalism', 0.984375), ('individualism', 0.984375), ('justice', 0.984375), ('anarchism', 1.0)]
-1 autism
-[('disease', 0.96875), ('lafora disease', 0.96875), ('carbamazepine', 0.96875), ('fugue state', 0.96875), ('dyslexia', 0.96875), ('genetic disorder', 0.96875), ('cerebral arteriovenous malformation', 0.9765625), ('duesberg hypothesis', 0.96875), ('homeopathy', 0.96875), ('cognitive behavioral therapy', 0.9765625), ('hypnosis', 0.96875), ('bipolar disorder', 0.96875), ('major depressive disorder', 0.9765625), ('epilepsy', 0.9765625), ('autism', 1.0), ('catatonia', 0.9765625), ('migraine', 0.9765625), ('down syndrome', 0.984375), ('mania', 0.9765625), ('dementia praecox', 0.9765625)]
-2 albedo
-[('cosmic microwave background', 0.9765625), ('parallax', 0.9765625), ('interstellar cloud', 0.9765625), ('microphotonics', 0.984375), ('wave interference', 0.984375), ('big bang', 0.9765625), ('diffraction', 0.9765625), ('orbital resonance', 0.9765625), ('gravitational redshift', 0.9765625), ("olbers' paradox", 0.9765625), ('mirror', 0.984375), ('abbe number', 0.9765625), ('m81 group', 0.9765625), ('ionosphere', 0.9765625), ('kennelly-heaviside layer', 0.984375), ('infrared', 0.984375), ('albedo', 1.0), ('ozone layer', 0.984375), ('fluorescence', 0.9765625), ('dipole', 0.984375)]
-3 a
-[('latin phonology and orthography', 0.9765625), ('g', 0.9765625), ('d', 0.9765625), ('international phonetic alphabet', 0.9765625), ('delta (letter)', 0.9765625), ('epsilon', 0.9765625), ('m', 0.984375), ('n', 0.9765625), ('daoism-taoism romanization issue', 0.9765625), ('digamma', 0.9765625), ('consonant', 0.984375), ('iota', 0.984375), ('mater lectionis', 1.0), ('eta', 1.0), ('gamma', 0.9921875), ('alpha', 0.984375), ('o', 0.9921875), ('abjad', 0.984375), ('a', 1.0), ('f', 0.9921875)]
-4 alabama
-[('columbus, ohio', 0.96875), ('counties of ireland', 0.9765625), ('missouri', 0.9765625), ('andrew jackson', 0.9765625), ('louisiana purchase', 0.9765625), ('lincoln, nebraska', 0.984375), ('history of jamaica', 0.9765625), ('list of governors of michigan', 0.9765625), ('black death', 0.9765625), ('arkansas', 0.9765625), ('mobile, alabama', 0.984375), ('great famine (ireland)', 0.9765625), ('new hampshire', 0.9765625), ('history of the democratic republic of the congo', 0.9765625), ('fort wayne, indiana', 0.9765625), ('articles of confederation', 0.9765625), ('kansas', 0.984375), ('alabama', 1.0), ('maine', 0.9765625), ('kansas-nebraska act', 0.984375)]
+april
+[('june', 0.9765625), ('leap year', 0.9765625), ('1700', 0.984375), ('november', 0.984375), ('easter', 0.9765625), 
+('christmas', 0.9765625), ('september', 0.9765625), ('december', 0.9765625), ('february', 0.984375), ('april', 1.0)]
+
+australia
+[('benalla, victoria', 0.953125), ('tasmania', 0.9609375), ('torres strait islanders', 0.9609375), ('australia', 1.0), 
+('emu', 0.9609375), ('ancient australia', 0.984375), ('kangaroo', 0.96875), ('thylacine', 0.96875), ('band (anthropology)', 0.96875),
+ ('history of australia', 0.9609375)]
+
+american english
+[('grammar', 0.9765625), ('tense (grammar)', 0.9765625), ('accent', 0.9765625), ('demonym', 0.9765625), ('interlingua', 0.9765625), 
+('ido', 0.984375), ('vowel', 0.9765625), ('american english', 1.0), ('tatar language', 0.9765625), 
+('african-american vernacular english', 0.984375)]
+
+abbreviation
+[('sight-reading', 0.984375), ('categorical imperative', 0.984375), ('readability', 0.984375), ('morphology (linguistics)', 0.9921875), ('synonym', 0.9921875), ('radical (chinese character)', 0.9921875), ('abbreviation', 1.0), ('audiolingual method', 0.984375), ('braille', 0.9921875), ('interpreter', 0.9921875)]
+
+angel
+[('prayer', 0.984375), ('gospel of john', 0.984375), ('fall of man', 0.984375), ('book of genesis', 0.984375), ('bible', 0.984375), ('devil', 0.984375), ('paul the apostle', 0.9921875), ('epistle to the galatians', 0.9921875), ('book of judith', 0.9921875), ('angel', 1.0)]
+
+ad hominem
+[('knowledge', 0.96875), ('the republic', 0.96875), ('truth', 0.9765625), ('ad hominem', 1.0), ('socrates', 0.9765625), ('phrase', 0.96875), ('fallacy', 0.9765625), ('reductio ad absurdum', 0.96875), ('aesthetics', 0.96875), ('logic', 0.96875)]
 ```
